@@ -1,0 +1,14 @@
+SELECT 
+  value_unit,
+  value_value,
+  count(*) as count,
+  CASE WHEN TRY_CAST(value_value AS DOUBLE) IS NOT NULL THEN 'numeric' ELSE 'qualitative' END as value_type
+FROM khin_prod.gdit.results
+WHERE recode_lookup = 'free text'
+and (value_unit is NULL 
+or value_unit = ''
+or value_unit = 'UNK'
+or value_unit = '""')
+GROUP BY value_unit, value_value
+order by count DESC
+
